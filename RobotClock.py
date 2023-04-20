@@ -81,9 +81,9 @@ class Clock(object):
         """
         assert timeType in ["run", "current", "raw"]
         if(timeType=="run"):
-            return self.__get_run_time
+            return self.__get_run_time()
         elif(timeType=="current"):
-            return self.__get_current_time
+            return self.__get_current_time()
         elif(timeType=="raw"):
             return self.__get_raw_time()
         else:

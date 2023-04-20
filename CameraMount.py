@@ -1,11 +1,12 @@
 from Servo_Motors import ServoMotor
 import time
 class CameraMount:
-    def __init__(self, servo_pin_1, servo_pin_2, verbose:bool=False):
+    def __init__(self, servo_pin_1, servo_pin_2, verbose:bool=False, enabled:bool=True):
         self.__verbose = verbose
-        self.__top_servo = ServoMotor(servo_pin_1, 0)
-        self.__bottom_servo = ServoMotor(servo_pin_2, 0)
+        self.__top_servo = ServoMotor(pin=servo_pin_1, initial_degree=0)
+        self.__bottom_servo = ServoMotor(pin=servo_pin_2, initial_degree=0)
         self.__counter = 0
+        
     def moveToSphericalCoordinate(self, top_servo_deg, bottom_servo_deg):
         self.__top_servo.rotateToDegree(top_servo_deg)
         self.__bottom_servo.rotateToDegree(bottom_servo_deg)
@@ -51,8 +52,5 @@ if __name__ == '__main__':
     cameraMount.moveToSphericalCoordinate(0,0)
     while(True):
         print(f"Top,Bottom={cameraMount.getSphericalCoordinates()}")
-        # top_deg = int(input("top:"))
-        # bottom_deg = int(input("bottom:"))
-        # cameraMount.moveToSphericalCoordinate(top_deg,bottom_deg)
         cameraMount.revolve()
         time.sleep(0.01)

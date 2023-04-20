@@ -5,20 +5,14 @@ import time
 class Sonar(Sensor):
     def __init__(self, verbose=False, enable=True, echo_pin=0, trig_pin=1):
         super().__init__(verbose=verbose, enable=enable)
-        self.__enable = enable
-        self.__verbose = verbose
         self.__distance = 0
-        
         if(self.__enable):
             self.__sensor = DistanceSensor(echo=echo_pin, trigger=trig_pin)
             self.__sensor.max_distance = 100*100 #cm
-        
-        
-    
+            
     def update(self):
         if(self.__enable):
             self.__distance = self.__sensor.distance * 100 #cm
-            time.sleep(0.01)
             
     def get_distance(self):
         if(self.__enable):

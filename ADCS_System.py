@@ -176,10 +176,10 @@ class ADCS(object):
         accelXList = [];
         accelYList = [];
         accelZList = [];
-
-        print("Preparing to calibrate accelerometer. Please hold still.")
+        
+        print("[CALIBRATION] Preparing to calibrate accelerometer. Please hold still.")
         time.sleep(calibration_pause) # pause before calibrating (1s)
-        print("Calibrating...")
+        print("[CALIBRATION] Calibrating...")
         numTestPoints = 0;
         while numTestPoints < self.__test_points:
             accelX, accelY, accelZ = self.__sensor.linear_acceleration
@@ -332,8 +332,6 @@ class ADCS(object):
                            ])
 
     def add_to_csv(self):
-        
-        
         self.__data = [
             self.__time,
               self.__acceleration[0], self.__acceleration[1], self.__acceleration[2],
