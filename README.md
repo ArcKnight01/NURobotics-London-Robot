@@ -19,7 +19,6 @@
 - [Authors and Contributors](#authors-and-contributors)
 - [License](#license)
 - [Acknowledgements](#acknowledgements)
-- [Notes](#notes)
 
 This repository contains the hardware and software stack for the robot developed by the Northeastern University – London Robotics Team for the UniBots UK 2023 inter-collegiate robotics competition. The design uses a Raspberry Pi 4B controller and Python modules that are orchestrated by `AutonomousController.py` to coordinate drive motors, servos, ultrasonic sensors, the RGB status indicator, the camera gimbal, the ADCS (IMU fusion) stack, and onboard vision processing.
 For additional project documentation, media, and competition results, see: [https://www.aidanrc.com/unibots-uk-2023](https://www.aidanrc.com/unibots-uk-2023)
@@ -216,8 +215,3 @@ This project is released under the MIT License. See the LICENSE file for full de
 ## Acknowledgements
 
 Thank you to the Northeastern London Robotics Team, competition organizers of UniBots UK, and open-source libraries and communities that support robotics development.
-
-## Notes
-
-- The README from before the coding-standards reformat is kept as [`README_OLD.md`](README_OLD.md).
-- No `LICENSE` file is currently in the repository, although the README states MIT.
