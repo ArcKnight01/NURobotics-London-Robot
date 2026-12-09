@@ -24,6 +24,7 @@ The design uses a Raspberry Pi 4B controller and Python modules that are orchest
 - [Key Files](#key-files)
 - [Authors and Contributors](#authors-and-contributors)
 - [License](#license)
+- [Notes](#notes)
 
 ## Hardware Architecture
 
@@ -159,7 +160,8 @@ while robot_active:
 
 ## Configuration
 
-Pins can be reconfigured in software by supplying alternative values to the constructor arguments of `AutonomousController` (for example `motor*_pins`, `distance_sensor_*_pin`, `rgb_pins`, `button_pin`, `*_servo_pin`, or `buzzer_pin`).
+- Pin assignments: constructor arguments of `AutonomousController`; see the [Pinout Summary](#pinout-summary).
+- Bench testing: `automatic_start`, `ultrasound_enabled`, `motor_enable` and the `verbose` flags; see [Usage](#usage).
 
 ## Dependencies
 
@@ -167,7 +169,7 @@ Pins can be reconfigured in software by supplying alternative values to the cons
 - **Language:** Python 3.x
 - **Key Libraries:** `numpy`, `opencv-python`, `RPi.GPIO`, `smbus2`, `adafruit-circuitpython-bno055`, `gpiozero`
 - **Runtime Orchestration:** `AutonomousController.py` instantiates and coordinates all subsystems, runs the timed competition routine, and exposes helper methods for motion, perception, and telemetry logging.
-- **Subsystem Modules:**
+- **Subsystem Modules:** see [Key Files](#key-files).
 
 ## File Structure
 
@@ -204,7 +206,7 @@ NURobotics-London-UniBots-Robot/
 ## Key Files
 
 - [`AutonomousController.py`](./AutonomousController.py) — instantiates and coordinates all subsystems, runs the timed competition routine, and exposes helper methods for motion, perception, and telemetry logging.
-[`DCMotors.py`](./DCMotors.py) — wraps `gpiozero.Motor` objects into individually addressable drive motors and a `DriveMotors` helper that provides tank steering and stop routines.
+- [`DCMotors.py`](./DCMotors.py) — wraps `gpiozero.Motor` objects into individually addressable drive motors and a `DriveMotors` helper that provides tank steering and stop routines.
 - [`Sonar.py`](./Sonar.py) — manages HC-SR04 ultrasonic sensors for left/right obstacle ranging and avoidance checks.
 - [`Servo_Motors.py`](./Servo_Motors.py) — provides a light abstraction over `gpiozero.Servo` with degree-based positioning and reset helpers.
 - [`RGB_Indicator.py`](./RGB_Indicator.py) — controls the tri-colour status LED to signal robot state or errors.
@@ -222,3 +224,7 @@ Thank you to the Northeastern London Robotics Team, competition organizers of Un
 ## License
 
 This project is released under the MIT License. See the LICENSE file for full details.
+
+## Notes
+
+- The README from before the coding-standards reformat is kept as [`README_OLD.md`](README_OLD.md).
