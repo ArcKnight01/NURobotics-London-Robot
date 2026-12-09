@@ -74,13 +74,16 @@ Pins can be reconfigured in software by supplying alternative values to the cons
   - [`Camera_Util.py`](./Camera_Util.py) — vision utility functions (AprilTag detection, buoy colour filtering, geometric helpers) consumed by the image processor.
 
 ### Control Loop (Pseudocode)
-initialize `AutonomousController`
+
+```text
+initialize AutonomousController
 
 while robot_active:
     update ADCS, sonar, and image processing modules
     derive motion plan from current mission phase
     command drive motors and camera mount
     log telemetry
+```
 
 
 ## Setup & Installation  
@@ -151,7 +154,10 @@ Run the IMU calibration routine within [`ADCS_System.py`](./ADCS_System.py) and 
 Verify sonar readings in a safe environment.
 
 6. Run the System
+
+```bash
 python3 AutonomousController.py     # Runs the autonomous controller loop
+```
 
 The `AutonomousController.py` entry point enables an automatic start mode (`automatic_start=True`) that bypasses the physical
 start button for bench testing, drives a predefined sequence via `driveForTime`, and continuously logs timing/power status.
