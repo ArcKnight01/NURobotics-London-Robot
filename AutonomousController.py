@@ -57,15 +57,10 @@ class AutonomousController(object):
         self.driveMotors = DriveMotors(self.__motor1, self.__motor2, self.__motor3, self.__motor4)
         
         self.__button = Button(button_pin)
-        # self.__distance_sensor_left = DistanceSensor(echo=distance_sensor_left_pin[0], trigger=distance_sensor_left_pin[1])
-        # self.__distance_sensor_right = DistanceSensor(echo=distance_sensor_right_pin[0], trigger=distance_sensor_right_pin[1])
-
         self.__sonar_left = Sonar(verbose=False, enable=False, echo_pin= distance_sensor_left_pin[0], trig_pin=distance_sensor_left_pin[1])
         self.__sonar_right = Sonar(verbose=False, enable=False, echo_pin= distance_sensor_right_pin[0], trig_pin=distance_sensor_right_pin[1])
-
         self.distances = self.get_distances()
         self.ultrasound_enabled = False
-        
         self.__camera_mount = CameraMount(top_servo_pin, bottom_servo_pin)
         self.__adcs = ADCS(test_points=10, verbose=True, enabled=True)
         self.__image_processor = ImageProcessor('./', verbose=True, enabled=True)
@@ -161,18 +156,6 @@ class AutonomousController(object):
     def get_on_state(self)->bool:
         return(self.__on_state)
     
-    def get_distances(self):
-        left_distance = 0
-        right_distance = 0
-
-        left_distance = self.__sonar_left.get_distance()
-        right_distance = self.__sonar_right.get_distance()
-        
-        time.sleep(0.01)
-        # if(self.__verbose==True):
-        print(f"[DISTANCE SENSOR] Distance (CM): {left_distance} (LEFT), {right_distance} (RIGHT).", end="|")
-        return(left_distance, right_distance)
-        
     def __heading_to_angle(self, target_angles):
         #account for multiple targets? targets would be ping pong balls in this case
         if len(target_angles=0):
@@ -270,13 +253,6 @@ class AutonomousController(object):
             pass
         return (start_time + duration)
     
-    def retrieve_percentage(self):
-        self.__battery = psutil.sensors_battery()
-        if(self.__battery != None):
-            self.__percent = int(self.__battery.percent)
-        else:
-            self.__percent = -1
-        return self.__percent
     
     def update(self):
         # assert self.__first_start == False, "[ERR] Must be run after button press"

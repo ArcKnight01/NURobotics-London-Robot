@@ -33,7 +33,6 @@ class RGB_Indicator(object):
         if(self.__enabled):
             self.__rgbLED.color = self.__unit_color
         
-
     def __rgb_to_unit(self, val):
                 return val/255
     

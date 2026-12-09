@@ -41,6 +41,7 @@ def yaw_am(accelX,accelY,accelZ,magX,magY,magZ):
     yawR = np.arctan2(-magy,magx) # returning from - pi to pi for some reason (shift to 0-pi)
     return ((180/np.pi)*yawR*2 + 360) % 360  # changing to degrees at the end and moving to 0 to pi
 
+###Gyro Sensor outputs in rad/s, so to calculate the RPY, you want to take the previous value (rads) and add the gyro (rad/s) * the time in number of seconds (s)
 def roll_gy(prev_angle, delT, gyro):
     roll = prev_angle + gyro*delT
     return np.mod(roll,360)

@@ -29,7 +29,7 @@ class ADCS(object):
         self.__sensor = adafruit_bno055.BNO055_I2C(self.__i2c)
         #initialize the clock.
         self.__clock = Clock()
-
+        
         #Set initial values for acceleration, velocity, and position to be (0,0,0)
         self.__acceleration = (0,0,0)
         self.__previous_acceleration = (0,0,0)
@@ -92,12 +92,22 @@ class ADCS(object):
         self.__clock.update()
         self.__runtime = self.__clock.get_time("run")
         self.__time = self.__clock.get_time("current")
+        ### DATA OUTPUT FROM BNO055###
+        #ABSOLUTE ORIENTATION (EULER VECTOR 100 Hz) - Three axis orientation data based on a 360° sphere
         self.__euler = self.__sensor.euler
+        #ABSOLUTE ORIENTATION (QUATERNION VECTOR, 100 HZ) - Four point quaternion output for more accurate data manipulation
         self.__quaternion = self.__sensor.quaternion
+        ###LINEAR ACCELERATION VECTOR 100Hz Three axis of linear acceleration data (acceleration minus gravity) in m/s^2###
         self.__linear_acceleration = self.__sensor.linear_acceleration
+        ###Three axis of gravitational acceleration (minus any movement) in m/s^2###
         self.__gravity = self.__sensor.gravity
+
+        ###RAW###
+        ###Acceleration Vector (100Hz) - Three axis of acceleration (gravity + linear motion) in m/s^2###
         self.__raw_acceleration = self.__sensor.acceleration
+        ###Magnetic Field Strength Vector - Three axis of magnetic field sensing in micro Tesla (uT)
         self.__magnetometer = self.__sensor.magnetic
+        ###Angular Velocity Vector / Gyroscope (100Hz) - Three axis of 'rotation speed' in rad/s###
         self.__gyro = self.__sensor.gyro
 
         self.__acceleration = self.__linear_acceleration
