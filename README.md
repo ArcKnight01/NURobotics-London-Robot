@@ -1,10 +1,32 @@
-# NURobotics-London-Robot
+<h1 align="center">NURobotics-London-UniBots-Robot</h1>
 
-This repository contains the hardware and software stack for the robot developed by the Northeastern University – London Robotics Team for the UniBots UK 2023 inter-collegiate robotics competition. The design uses a Raspberry Pi 4B controller and Python modules that are orchestrated by `AutonomousController.py` to coordinate drive motors, servos, ultrasonic sensors, the RGB status indicator, the camera gimbal, the ADCS (IMU fusion) stack, and onboard vision processing.
-For additional project documentation, media, and competition results, see: [https://www.aidanrc.com/unibots-uk-2023](https://www.aidanrc.com/unibots-uk-2023)
-The technical document for this project is contained [here](https://docs.google.com/document/d/1x95HRRY2IjaurOZZFUa4TBfEYou3pGcw90neMIvEJIw/edit?usp=sharing).
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3-3776AB" alt="Python 3" /></a>
+  <a href="https://www.raspberrypi.com/software/"><img src="https://img.shields.io/badge/Raspberry%20Pi%20OS-32--bit-C51A4A" alt="Raspberry Pi OS 32-bit" /></a>
+</p>
 
-## Hardware Architecture  
+This repository contains the hardware and software stack for the robot developed by the Northeastern University – London Robotics Team for the UniBots UK 2023 inter-collegiate robotics competition.
+
+The design uses a Raspberry Pi 4B controller and Python modules that are orchestrated by `AutonomousController.py` to coordinate drive motors, servos, ultrasonic sensors, the RGB status indicator, the camera gimbal, the ADCS (IMU fusion) stack, and onboard vision processing.
+
+**Key Dependencies:** [NumPy](https://numpy.org/), [OpenCV](https://opencv.org/), [gpiozero](https://gpiozero.readthedocs.io/), [Adafruit CircuitPython BNO055](https://github.com/adafruit/Adafruit_CircuitPython_BNO055), [apriltag](https://pypi.org/project/apriltag/)
+
+**Documentation:** The technical document for this project is contained [here](https://docs.google.com/document/d/1x95HRRY2IjaurOZZFUa4TBfEYou3pGcw90neMIvEJIw/edit?usp=sharing). For additional project documentation, media, and competition results, see: [https://www.aidanrc.com/unibots-uk-2023](https://www.aidanrc.com/unibots-uk-2023)
+
+## Table of Contents
+
+- [Hardware Architecture](#hardware-architecture)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Dependencies](#dependencies)
+- [File Structure](#file-structure)
+- [Key Files](#key-files)
+- [Authors and Contributors](#authors-and-contributors)
+- [License](#license)
+
+## Hardware Architecture
+
 | Component                | Description                                  | Interface       |
 |--------------------------|----------------------------------------------|-----------------|
 | Raspberry Pi 4B          | Main compute and control board               | USB / GPIO      |
@@ -15,7 +37,7 @@ The technical document for this project is contained [here](https://docs.google.
 | Camera Module            | Front-facing vision for image processing     | CSI             |
 | Chassis & Wheels         | Mobile drive base                            | —               |
 
-## Pinout Summary
+### Pinout Summary
 
 | Peripheral                | BCM Pin(s) (BCM numbering)              | Notes |
 |---------------------------|-----------------------------------------|-------|
@@ -35,35 +57,12 @@ The technical document for this project is contained [here](https://docs.google.
 | BNO055 IMU (I²C)          | SDA → 2 · SCL → 3                       | Uses Raspberry Pi I²C bus |
 | Camera                    | CSI connector                           | Raspberry Pi camera interface |
 
-Pins can be reconfigured in software by supplying alternative values to the constructor arguments of `AutonomousController` (for example `motor*_pins`, `distance_sensor_*_pin`, `rgb_pins`, `button_pin`, `*_servo_pin`, or `buzzer_pin`). 
+Pins can be reconfigured in software by supplying alternative values to the constructor arguments of `AutonomousController` (for example `motor*_pins`, `distance_sensor_*_pin`, `rgb_pins`, `button_pin`, `*_servo_pin`, or `buzzer_pin`).
 
-## Software Architecture
-- **Operating System:** Raspberry Pi OS (32-bit)
-- **Language:** Python 3.x
-- **Key Libraries:** `numpy`, `opencv-python`, `RPi.GPIO`, `smbus2`, `adafruit-circuitpython-bno055`, `gpiozero`
-- **Runtime Orchestration:** `AutonomousController.py` instantiates and coordinates all subsystems, runs the timed competition routine, and exposes helper methods for motion, perception, and telemetry logging.
-- **Subsystem Modules:**
-  - [`DCMotors.py`](./DCMotors.py) — wraps `gpiozero.Motor` objects into individually addressable drive motors and a `DriveMotors` helper that provides tank steering and stop routines.
-  - [`Sonar.py`](./Sonar.py) — manages HC-SR04 ultrasonic sensors for left/right obstacle ranging and avoidance checks.
-  - [`Servo_Motors.py`](./Servo_Motors.py) — provides a light abstraction over `gpiozero.Servo` with degree-based positioning and reset helpers.
-  - [`RGB_Indicator.py`](./RGB_Indicator.py) — controls the tri-colour status LED to signal robot state or errors.
-  - [`CameraMount.py`](./CameraMount.py) — couples two `ServoMotor` instances to aim the camera, including a sweep (`revolve`) routine for scanning.
-  - [`ADCS_System.py`](./ADCS_System.py) — configures the BNO055 IMU, handles calibration, fuses acceleration/gyro/magnetometer readings, and logs telemetry to CSV for post-run analysis.
-  - [`Image_Processor.py`](./Image_Processor.py) — captures frames from the PiCamera, performs buoy detection, triggers feedback via the buzzer, and logs frames for review.
-  - [`Camera_Util.py`](./Camera_Util.py) — vision utility functions (AprilTag detection, buoy colour filtering, geometric helpers) consumed by the image processor.
+## Installation
 
-### Control Loop (Pseudocode)
-initialize `AutonomousController`
+### 1. Prepare the Raspberry Pi
 
-while robot_active:
-    update ADCS, sonar, and image processing modules
-    derive motion plan from current mission phase
-    command drive motors and camera mount
-    log telemetry
-
-
-## Setup & Installation  
-### 1. Prepare the Raspberry Pi  
 - Flash the Raspberry Pi OS (32-bit) onto the SD card.  
 - Enable SSH, I2C, and camera via `raspi-config`.
 - To connect to the pi:
@@ -73,12 +72,14 @@ fish
 ```
 
 ### 2. Clone the Repository
+
 ```bash
 git clone https://github.com/ArcKnight01/NURobotics-London-Robot.git
 cd NURobotics-London-Robot
 ```
 
 ### 3. Install System Packages
+
 ```bash
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y python3-pip python3-rpi.gpio python3-opencv python3-picamera \
@@ -86,6 +87,7 @@ sudo apt install -y python3-pip python3-rpi.gpio python3-opencv python3-picamera
 ```
 
 ### 4. Install Python Dependencies
+
 The autonomous controller, image processor, and camera utilities require the following Python packages:
 
 - `numpy`
@@ -111,6 +113,7 @@ pip3 install numpy opencv-python adafruit-circuitpython-bno055 gpiozero smbus2 p
 We should have used a .env in our project, in the future, we would want to use a .env for pip installs.
 
 ### 5. Additional Setup Notes
+
 - Enable the Pi camera interface and I2C using `sudo raspi-config` (or the non-interactive `raspi-config nonint` commands) before running the software.
 - Start the `pigpiod` daemon so `gpiozero` can provide hardware PWM for servos and the TonalBuzzer:
   ```bash
@@ -129,8 +132,11 @@ Run the IMU calibration routine within [`ADCS_System.py`](./ADCS_System.py) and 
 
 Verify sonar readings in a safe environment.
 
-6. Run the System
+## Usage
+
+```bash
 python3 AutonomousController.py     # Runs the autonomous controller loop
+```
 
 The `AutonomousController.py` entry point enables an automatic start mode (`automatic_start=True`) that bypasses the physical
 start button for bench testing, drives a predefined sequence via `driveForTime`, and continuously logs timing/power status.
@@ -139,13 +145,80 @@ Toggle ultrasound avoidance by setting `autonomousController.ultrasound_enabled 
 Adjust logging chatter by editing the `verbose` flags used when instantiating `AutonomousController`, `ADCS`, and
 `ImageProcessor` near the top of the script.
 
-### License
+### Control Loop (Pseudocode)
 
-This project is released under the MIT License. See the LICENSE file for full details.
+```text
+initialize AutonomousController
 
-## Acknowledgements
+while robot_active:
+    update ADCS, sonar, and image processing modules
+    derive motion plan from current mission phase
+    command drive motors and camera mount
+    log telemetry
+```
+
+## Configuration
+
+Pins can be reconfigured in software by supplying alternative values to the constructor arguments of `AutonomousController` (for example `motor*_pins`, `distance_sensor_*_pin`, `rgb_pins`, `button_pin`, `*_servo_pin`, or `buzzer_pin`).
+
+## Dependencies
+
+- **Operating System:** Raspberry Pi OS (32-bit)
+- **Language:** Python 3.x
+- **Key Libraries:** `numpy`, `opencv-python`, `RPi.GPIO`, `smbus2`, `adafruit-circuitpython-bno055`, `gpiozero`
+- **Runtime Orchestration:** `AutonomousController.py` instantiates and coordinates all subsystems, runs the timed competition routine, and exposes helper methods for motion, perception, and telemetry logging.
+- **Subsystem Modules:**
+
+## File Structure
+
+```text
+NURobotics-London-UniBots-Robot/
+├── Archived/
+├── Frames/
+├── Tests/
+│   ├── gpio_indiv_motor_test.py
+│   ├── gpio_led_test.py
+│   └── image_test.py
+├── fiducial_tests/
+├── ADCS_System.py
+├── ADCS_Util.py
+├── AutonomousController.py
+├── CameraMount.py
+├── Camera_Util.py
+├── DCMotors.py
+├── DualSonarSystem.py
+├── Image_Processor.py
+├── Power.py
+├── RGB_Indicator.py
+├── Robot.py
+├── RobotClock.py
+├── Sensor.py
+├── Servo_Motors.py
+├── SetPins.py
+├── Sonar.py
+├── imu_data.csv
+├── imu_data1.csv
+└── README.md
+```
+
+## Key Files
+
+- [`AutonomousController.py`](./AutonomousController.py) — instantiates and coordinates all subsystems, runs the timed competition routine, and exposes helper methods for motion, perception, and telemetry logging.
+[`DCMotors.py`](./DCMotors.py) — wraps `gpiozero.Motor` objects into individually addressable drive motors and a `DriveMotors` helper that provides tank steering and stop routines.
+- [`Sonar.py`](./Sonar.py) — manages HC-SR04 ultrasonic sensors for left/right obstacle ranging and avoidance checks.
+- [`Servo_Motors.py`](./Servo_Motors.py) — provides a light abstraction over `gpiozero.Servo` with degree-based positioning and reset helpers.
+- [`RGB_Indicator.py`](./RGB_Indicator.py) — controls the tri-colour status LED to signal robot state or errors.
+- [`CameraMount.py`](./CameraMount.py) — couples two `ServoMotor` instances to aim the camera, including a sweep (`revolve`) routine for scanning.
+- [`ADCS_System.py`](./ADCS_System.py) — configures the BNO055 IMU, handles calibration, fuses acceleration/gyro/magnetometer readings, and logs telemetry to CSV for post-run analysis.
+- [`Image_Processor.py`](./Image_Processor.py) — captures frames from the PiCamera, performs buoy detection, triggers feedback via the buzzer, and logs frames for review.
+- [`Camera_Util.py`](./Camera_Util.py) — vision utility functions (AprilTag detection, buoy colour filtering, geometric helpers) consumed by the image processor.
+
+## Authors and Contributors
+
+- Northeastern University – London Robotics Team
 
 Thank you to the Northeastern London Robotics Team, competition organizers of UniBots UK, and open-source libraries and communities that support robotics development.
 
+## License
 
-
+This project is released under the MIT License. See the LICENSE file for full details.
